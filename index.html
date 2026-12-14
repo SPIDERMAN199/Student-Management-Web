@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack | Student Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2>EduTrack<span>.</span></h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </a>
+            <a href="#students" class="nav-link">
+                <i class="fa-solid fa-user-graduate"></i>
+                Students
+            </a>
+            <a href="#departments" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                Departments
+            </a>
+            <a href="#studentForm" class="nav-link">
+                <i class="fa-solid fa-user-plus"></i>
+                Registration
+            </a>
+        </nav>
+
+        <p class="menu-title">PREFERENCES</p>
+
+        <button class="theme-button" id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+            Toggle dark mode
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="admin-avatar">SJ</div>
+            <div>
+                <strong>Sujal Jain</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span id="today"></span>
+                <div class="profile">SJ</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div class="welcome-content">
+                <span class="welcome-tag">
+                    <i class="fa-solid fa-bolt"></i>
+                    STUDENT MANAGEMENT
+                </span>
+                <h1>Welcome back, Sujal!</h1>
+                <p>Manage student records, monitor departments and organize your academic workspace in one place.</p>
+                <button onclick="document.getElementById('name').focus()">
+                    <i class="fa-solid fa-plus"></i>
+                    Register Student
+                </button>
+            </div>
+            <div class="welcome-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <p>Total Students</p>
+                <h2 id="count">0</h2>
+                <small>All registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <p>Departments</p>
+                <h2 id="departmentCount">0</h2>
+                <small>Academic departments</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <p>New Registrations</p>
+                <h2 id="recentCount">0</h2>
+                <small>Registered today</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <p>System Status</p>
+                <h2 class="online">Active</h2>
+                <small>Local browser storage</small>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="formTitle">Register New Student</h2>
+                    <p>Add student information to your workspace.</p>
+                </div>
+                <div class="panel-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+            </div>
+
+            <form id="studentForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" placeholder="Enter student name" required maxlength="100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="student@example.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select department</option>
+                            <option>Computer Science</option>
+                            <option>Information Technology</option>
+                            <option>Electronics</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Civil Engineering</option>
+                            <option>Business Administration</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="save">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Student
+                    </button>
+
+                    <button type="button" class="secondary-btn" id="cancel" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" id="students">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Student Directory</h2>
+                    <p>View and manage all registered students.</p>
+                </div>
+
+                <button class="secondary-btn" id="exportBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Export CSV
+                </button>
+            </div>
+
+            <div class="table-toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="search" placeholder="Search students...">
+                </div>
+
+                <select id="filter">
+                    <option value="">All Departments</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Electronics</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Business Administration</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email Address</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records"></tbody>
+                </table>
+            </div>
+
+            <div id="empty" class="empty-state" hidden>
+                <i class="fa-solid fa-users"></i>
+                <p>No student records found.</p>
+            </div>
+
+            <div class="table-footer" id="tableInfo"></div>
+        </section>
+
+        <section class="panel" id="departments">
+            <div class="panel-heading">
+                <div>
+                    <h2>Department Overview</h2>
+                    <p>Student distribution across departments.</p>
+                </div>
+            </div>
+            <div id="departmentChart"></div>
+        </section>
+
+        <footer>
+            <p>© 2026 EduTrack | Developed by Sujal Jain</p>
+            <p>Built with HTML5, CSS3 & JavaScript</p>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
